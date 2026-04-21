@@ -1,0 +1,184 @@
+:root {
+    --bg-color: #f5f4f2;
+    --text-dark: #1a1a1a;
+    --pink-light: #f3cdd7; 
+    --pink-mid: #e8aebf;
+    --pink-bright: #ff6b9e;
+    --dark-bg: #1c1c1c; 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body { background-color: var(--bg-color); font-family: 'Outfit', sans-serif; color: var(--text-dark); overflow-x: hidden; }
+
+/* --- Хедер и логика скролла --- */
+.glass-header { 
+    position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 5vw; 
+    display: flex; justify-content: space-between; align-items: center; 
+    z-index: 1000; background: rgba(245, 244, 242, 0.4); 
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); 
+    transition: background 0.4s ease, border-bottom 0.4s ease;
+}
+/* Класс добавляется через JS при скролле */
+.glass-header.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: var(--text-dark); }
+.header-nav-container { display: flex; align-items: center; gap: 2rem; }
+.header-links a { color: var(--pink-bright); text-decoration: none; font-weight: 500; margin-left: 1rem; transition: opacity 0.3s; }
+.header-links a:hover { opacity: 0.6; }
+
+/* Анимация плюса в хедере */
+.header-plus {
+    width: 32px; height: 32px; color: var(--pink-bright); cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.header-plus:hover { transform: rotate(180deg) scale(1.2); }
+
+.section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; padding: 2rem; }
+
+/* --- ИДЕАЛЬНАЯ MACOS ПАПКА (Двухслойная) --- */
+.ios-folder-shape {
+    position: relative;
+    /* Переменные по умолчанию для S3 */
+    --f-back: var(--pink-light); /* Бледная задняя часть */
+    --f-front: var(--pink-mid);  /* Яркая передняя часть */
+    
+    background-color: var(--f-back);
+    border-radius: 0 12px 12px 12px;
+    z-index: 1;
+}
+/* Корешок (Tab) - сливается с задней стенкой */
+.ios-folder-shape::before {
+    content: ''; position: absolute;
+    bottom: 99.5%; left: 0;
+    width: 35%; min-width: 80px; height: 14px; 
+    background-color: var(--f-back); 
+    border-radius: 8px 8px 0 0;
+}
+/* Передняя стенка (Front flap) */
+.ios-folder-shape::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 82%;
+    background-color: var(--f-front);
+    border-radius: 12px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06); /* Отделяем визуально от задней стенки */
+    z-index: -1; pointer-events: none;
+}
+/* Контент внутри папки должен лежать поверх передней стенки */
+.ios-folder-shape > * { position: relative; z-index: 2; }
+
+
+/* S1 & S2 */
+.hero { background: var(--bg-color); margin-top: 60px; }
+.highlight-badge { background: var(--pink-light); padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; display: inline-block; margin-bottom: 2rem; border: 1px dashed var(--pink-bright); }
+.diagonal-title { font-size: clamp(4rem, 15vw, 10rem); line-height: 0.8; font-weight: 800; letter-spacing: -0.05em; transform: rotate(-4deg); position: relative; }
+.diagonal-title em { font-style: normal; color: var(--pink-bright); }
+
+.about-container { max-width: 800px; text-align: center; position: relative; }
+.about-container h2 { font-size: 2rem; margin-bottom: 2rem; font-weight: 800; }
+.about-text { font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.3; font-weight: 500; position: relative; }
+.marker-pink { background: linear-gradient(180deg, transparent 60%, var(--pink-light) 60%); padding: 0 0.2em; }
+.marker-dark { color: var(--bg-color); background-color: var(--text-dark); padding: 0 0.2em; border-radius: 4px; }
+/* Все теги теперь розовые */
+.float-tag { position: absolute; background: var(--pink-light); color: var(--text-dark); font-size: 0.9rem; padding: 0.3rem 0.8rem; border-radius: 20px; transform: rotate(-10deg); font-weight: 800; }
+.tag-1 { top: 10%; left: -5%; background: var(--pink-mid); }
+.tag-2 { bottom: 20%; right: -10%; transform: rotate(5deg); }
+
+/* --- S3: Плавающие папки --- */
+.center-title { font-size: 4rem; text-align: center; line-height: 0.9; z-index: 2; }
+.pink-text { color: var(--pink-bright); }
+.orbit-container { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+.floating-folder { position: absolute; top: 50%; left: 50%; font-weight: 800; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))); animation: float 6s ease-in-out infinite alternate; animation-delay: var(--float-delay); }
+.folder-item { padding: 1.5rem 2rem; min-width: 140px; min-height: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+@keyframes float { 0% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) translateY(0px); } 100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) translateY(-20px); } }
+
+/* --- S4: Use Cases (Глубина цвета для стопки) --- */
+.mac-folders { position: relative; width: 100%; max-width: 500px; height: 400px; margin-bottom: 3rem; margin-top: 2rem;}
+.mac-tab { position: absolute; bottom: 0; width: 100%; padding: 2rem; box-shadow: 0 -15px 35px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: center; align-items: center;}
+
+/* Теневая (задняя) папка - темнее */
+.tab-back { 
+    --f-back: #c78d9f; 
+    --f-front: #d69db0; 
+    height: 100%; z-index: 1; transform: scale(0.9) translateY(-60px); color: #fff;
+}
+/* Средняя папка */
+.tab-mid { 
+    --f-back: var(--pink-mid); 
+    --f-front: #efbacf; 
+    height: 85%; z-index: 2; transform: scale(0.95) translateY(-30px); color: var(--text-dark);
+}
+/* Передняя (светлая) папка */
+.tab-front { 
+    --f-back: var(--pink-light); 
+    --f-front: #fff; 
+    height: 70%; z-index: 3; text-align: center; color: var(--text-dark);
+}
+
+.tab-front h3 { font-size: 4rem; font-weight: 300; line-height: 0.9; margin-bottom: 1rem; }
+.ellipse-btn { background: var(--text-dark); color: #fff; border: none; border-radius: 50px; padding: 1rem 3rem; font-size: 1.2rem; cursor: pointer; transition: transform 0.3s ease; }
+.ellipse-btn:hover { transform: scale(1.05); }
+
+.hand-decoration { position: absolute; right: 5%; top: -40px; font-size: 4rem; z-index: 4; transform: rotate(15deg); pointer-events: none; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1)); }
+
+/* --- S5: Инбокс --- */
+.vacuum-container { width: 100%; height: 60vh; position: relative; display: flex; justify-content: center; align-items: center; }
+.target-folder {
+    z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 220px; height: 150px;
+    --f-back: var(--pink-mid); 
+    --f-front: #efbacf;
+    box-shadow: 0 15px 40px rgba(232, 174, 191, 0.4);
+}
+.target-folder.ios-folder-shape::before { width: 45%; height: 20px; }
+.folder-label { font-weight: 800; font-size: 1.5rem; color: var(--text-dark); }
+.task-item {
+    position: absolute; background: var(--text-dark); color: #fff;
+    padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.9rem;
+    will-change: transform, opacity; z-index: 9;
+    transform: translate(var(--start-x), var(--start-y)) scale(1);
+}
+.task-item.animate-vacuum { animation: breathingVacuum var(--anim-duration) infinite cubic-bezier(0.68, -0.55, 0.265, 1.55); animation-delay: var(--anim-delay); }
+@keyframes breathingVacuum { 0%, 15% { transform: translate(var(--start-x), var(--start-y)) scale(1); opacity: 1; } 45%, 55% { transform: translate(0, 0) scale(0.2); opacity: 0; } 85%, 100% { transform: translate(var(--start-x), var(--start-y)) scale(1); opacity: 1; } }
+
+/* --- S6: Футер --- */
+.profile-footer { background-color: var(--dark-bg); padding: 0; align-items: stretch; justify-content: flex-end; }
+.big-folder-container { width: 100%; height: 80%; display: flex; align-items: flex-end; }
+.big-folder {
+    width: 100%; height: 100%; 
+    --f-back: var(--pink-light); 
+    --f-front: var(--pink-light); /* В футере делаем цельную заливку без швов для минимализма */
+    border-radius: 0 30px 0 0; padding: 6rem 8vw; position: relative; display: flex;
+}
+.big-folder::before { width: 25%; min-width: 250px; height: 40px; border-radius: 15px 15px 0 0; }
+.big-folder::after { display: none; } /* Отключаем переднюю стенку у большой папки для чистоты верстки контента */
+
+.tab-label { position: absolute; top: -28px; left: 40px; font-size: 0.8rem; font-weight: 800; letter-spacing: 2px; color: var(--text-dark); }
+.folder-content { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+
+.footer-navigation { display: flex; gap: 8vw; }
+.nav-column { display: flex; flex-direction: column; gap: 1.2rem; }
+.nav-column h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); opacity: 0.4; margin-bottom: 1rem; }
+.nav-column a { color: var(--text-dark); text-decoration: none; font-size: 2.2rem; font-weight: 400; line-height: 1; transition: opacity 0.3s ease, transform 0.3s ease; }
+.nav-column a:hover { opacity: 0.5; transform: translateX(5px); }
+
+/* --- Идеальный Вращающийся Плюс (Футер) --- */
+.add-action-container { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.add-btn {
+    width: 100px; height: 100px; border-radius: 50%;
+    background-color: var(--pink-bright); border: none; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 15px 30px rgba(255, 107, 158, 0.4);
+    /* Анимация вращения всей кнопки сразу */
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+.plus-icon { width: 40px; height: 40px; color: white; pointer-events: none; }
+.add-btn:hover {
+    transform: scale(1.15) rotate(180deg); /* Кнопка стабильно раскручивается вокруг своей оси */
+    box-shadow: 0 20px 40px rgba(255, 107, 158, 0.6);
+}
+.add-label { font-size: 0.8rem; font-weight: 800; opacity: 0.6; text-transform: uppercase; letter-spacing: 1.5px; }
