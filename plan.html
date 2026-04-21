@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan - Faves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-beige">
+    <nav class="glass-header scrolled" id="main-header">
+        <div class="header-left"><a href="index.html" class="logo">faves.</a></div>
+        <div class="header-center"><a href="index.html#s2">About Us</a><a href="cabinet.html">Profile</a><a href="plan.html" class="active">Plan My Time</a></div>
+        <div class="header-right"><a href="inbox.html">Inbox</a></div>
+    </nav>
+
+    <main class="calendar-app-page">
+        <div class="calendar-wrapper">
+            <div class="calendar-header">
+                <div class="cal-nav">
+                    <button id="prev-month">&larr; Prev</button>
+                    <h2 id="month-year">April 2026</h2>
+                    <button id="next-month">Next &rarr;</button>
+                </div>
+                <button class="ellipse-btn small-btn" id="open-task-modal">+ Add Entry</button>
+            </div>
+            
+            <div class="calendar-days-header">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            
+            <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay hidden" id="task-modal">
+        <div class="ios-folder-shape task-form-folder">
+            <button class="close-icon" id="close-modal">&times;</button>
+            <h3>New Entry</h3>
+            
+            <div class="type-toggle">
+                <label><input type="radio" name="entryType" value="task" checked> Task</label>
+                <label><input type="radio" name="entryType" value="reminder"> Reminder</label>
+            </div>
+
+            <input type="date" id="task-date" class="auth-input">
+            
+            <div class="time-inputs">
+                <input type="time" id="task-time-start" class="auth-input" placeholder="Start time">
+                <input type="time" id="task-time-end" class="auth-input hidden" placeholder="End time">
+            </div>
+
+            <select id="task-category" class="auth-input">
+                <option value="urgent">Urgent Tasks (Pink)</option>
+                <option value="work">Work Projects (Blue)</option>
+                <option value="personal">Personal Life (Orange)</option>
+                <option value="finance">Finance (Green)</option>
+                <option value="health">Health & Sport (Purple)</option>
+            </select>
+            
+            <input type="text" id="task-desc" placeholder="Description..." class="auth-input">
+            <button class="ellipse-btn auth-btn" id="save-task">Save</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

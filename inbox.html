@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inbox - Faves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark">
+    <nav class="glass-header scrolled" id="main-header">
+        <div class="header-left"><a href="index.html" class="logo">faves.</a></div>
+        <div class="header-center"><a href="index.html#s2">About Us</a><a href="cabinet.html">Profile</a><a href="plan.html">Plan My Time</a></div>
+        <div class="header-right"><a href="inbox.html" class="active">Inbox</a></div>
+    </nav>
+
+    <main class="inbox-page">
+        <div class="grid-paper-board">
+            <h2 class="board-title">INBOX HUB</h2>
+            
+            <div class="mac-desktop-grid">
+                <div class="mac-folder-icon" onclick="openInboxFolder('urgent', 'Urgent Tasks')">
+                    <svg viewBox="0 0 100 80" fill="#ffb8cd" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 C5 10, 10 5, 15 5 L35 5 C38 5, 40 7, 42 10 L48 18 L85 18 C90 18, 95 23, 95 28 L95 65 C95 70, 90 75, 85 75 L15 75 C10 75, 5 70, 5 65 Z" stroke="#ff6b9e" stroke-width="2"/></svg>
+                    <span class="mac-label">Urgent Tasks</span>
+                </div>
+                <div class="mac-folder-icon" onclick="openInboxFolder('work', 'Work Projects')">
+                    <svg viewBox="0 0 100 80" fill="#7ebbf7" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 C5 10, 10 5, 15 5 L35 5 C38 5, 40 7, 42 10 L48 18 L85 18 C90 18, 95 23, 95 28 L95 65 C95 70, 90 75, 85 75 L15 75 C10 75, 5 70, 5 65 Z" stroke="#4a90e2" stroke-width="2"/></svg>
+                    <span class="mac-label">Work Projects</span>
+                </div>
+                <div class="mac-folder-icon" onclick="openInboxFolder('personal', 'Personal Life')">
+                    <svg viewBox="0 0 100 80" fill="#f29e38" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 C5 10, 10 5, 15 5 L35 5 C38 5, 40 7, 42 10 L48 18 L85 18 C90 18, 95 23, 95 28 L95 65 C95 70, 90 75, 85 75 L15 75 C10 75, 5 70, 5 65 Z" stroke="#d68222" stroke-width="2"/></svg>
+                    <span class="mac-label">Personal Life</span>
+                </div>
+                <div class="mac-folder-icon" onclick="openInboxFolder('finance', 'Finance')">
+                    <svg viewBox="0 0 100 80" fill="#b8e986" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 C5 10, 10 5, 15 5 L35 5 C38 5, 40 7, 42 10 L48 18 L85 18 C90 18, 95 23, 95 28 L95 65 C95 70, 90 75, 85 75 L15 75 C10 75, 5 70, 5 65 Z" stroke="#8bc34a" stroke-width="2"/></svg>
+                    <span class="mac-label">Finance</span>
+                </div>
+                <div class="mac-folder-icon" onclick="openInboxFolder('health', 'Health & Sport')">
+                    <svg viewBox="0 0 100 80" fill="#c69bb3" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 C5 10, 10 5, 15 5 L35 5 C38 5, 40 7, 42 10 L48 18 L85 18 C90 18, 95 23, 95 28 L95 65 C95 70, 90 75, 85 75 L15 75 C10 75, 5 70, 5 65 Z" stroke="#9a7087" stroke-width="2"/></svg>
+                    <span class="mac-label">Health & Sport</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay hidden" id="folder-modal">
+        <div class="ios-folder-shape task-form-folder" style="width: 500px; --f-back: #fff; --f-front:#fff;">
+            <button class="close-icon" onclick="document.getElementById('folder-modal').classList.add('hidden')">&times;</button>
+            <h3 id="folder-modal-title">Folder Name</h3>
+            <div id="folder-tasks-list" class="folder-tasks-list">
+                </div>
+        </div>
+    </div>
+
+    <section class="section profile-footer">
+        <div class="big-folder-container">
+            <div class="big-folder ios-folder-shape"><span class="tab-label">ENVIRONMENT</span>
+                <div class="folder-content">
+                    <div class="footer-navigation">
+                        <div class="nav-column"><h4>Pages</h4><a href="index.html#s2">About Us</a><a href="plan.html">Plan My Time</a><a href="inbox.html">Inbox</a></div>
+                        <div class="nav-column"><h4>Connect</h4><a href="#">GitHub</a><a href="#">Telegram</a><a href="#">Behance</a></div>
+                    </div>
+                    <div class="add-action-container"><button class="add-btn" onclick="window.location.href='auth.html'"><svg class="plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button><span class="add-label">add account / task</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

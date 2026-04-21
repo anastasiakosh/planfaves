@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Faves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Защита страницы: нет сессии = летим на авторизацию
+        if(localStorage.getItem('faves_auth') !== 'true') { window.location.href = 'auth.html'; }
+    </script>
+</head>
+<body class="bg-dark">
+    <nav class="glass-header scrolled" id="main-header">
+        <div class="header-left"><a href="index.html" class="logo">faves.</a></div>
+        <div class="header-center"><a href="index.html#s2">About Us</a><a href="cabinet.html" class="active">Profile</a><a href="plan.html">Plan My Time</a></div>
+        <div class="header-right">
+            <a href="inbox.html">Inbox</a>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="cabinet-page ios-folder-shape dark-folder">
+        <div class="grid-bg">
+            <div class="cabinet-header">
+                <span class="anketa-tag">User<br>Profile</span>
+                <span class="user-id">ID (01-13)</span>
+            </div>
+            
+            <div class="cabinet-body">
+                <div class="name-block">
+                    <h1>Asia<br><span>Koskeleva</span></h1>
+                    <p class="bio-text">Building intentional planners and organizing daily routines with seamless aesthetics and deep focus.</p>
+                </div>
+                <div class="profile-polaroid">
+                    <div class="photo-placeholder face-grad"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="section profile-footer">
+        <div class="big-folder-container">
+            <div class="big-folder ios-folder-shape">
+                <span class="tab-label">ENVIRONMENT</span>
+                <div class="folder-content">
+                    <div class="footer-navigation">
+                        <div class="nav-column"><h4>Pages</h4><a href="index.html#s2">About Us</a><a href="plan.html">Plan My Time</a><a href="inbox.html">Inbox</a></div>
+                        <div class="nav-column"><h4>Connect</h4><a href="#">GitHub</a><a href="#">Telegram</a><a href="#">Behance</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
